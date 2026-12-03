@@ -28,9 +28,6 @@ jobs:
       - id: ver
         run: |
           echo "versao=1.4.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
-          apt -y update
-          apt -y upgrade
-
         
   test:
     needs: build               # espera pelo build
