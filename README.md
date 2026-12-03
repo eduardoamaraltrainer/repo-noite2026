@@ -14,3 +14,17 @@ working-directory / shell
 Pasta e shell do comando
 continue-on-error / timeout-minutes
 Tolerância a falhas e limite de tempo
+
+
+Função
+Corre quando…
+success()
+Todos os steps/jobs anteriores passaram (padrão)
+failure()
+Algum anterior falhou
+always()
+Sempre, inclusive se cancelado
+cancelled()
+O workflow foi cancelado
+!cancelled()
+Sempre, exceto se cancelado (preferível a always())
