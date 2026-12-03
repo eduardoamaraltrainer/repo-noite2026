@@ -27,3 +27,9 @@ jobs:
         env:                # nível step
           SAUDACAO: Ola
         run: echo "$SAUDACAO $APP_NAME em $NODE_ENV"   # Ola minha-app em test
+
+
+      - name: Ligar à API
+        env:
+          API_KEY: ${{ secrets.API_KEY }}   # passa por env, nunca direto no comando
+        run: ./deploy.sh                     # o script lê $API_KEY
