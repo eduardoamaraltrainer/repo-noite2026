@@ -13,7 +13,7 @@ on:
     inputs:
       ambiente:
         type: choice
-        options: [dev, prod]
+        options: [dev, test, stag, prod]
         default: dev
   workflow_call:                # permite reutilizar este workflow noutro
 
