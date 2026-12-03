@@ -1,0 +1,46 @@
+name: Eventos para iniciar o Workfflow                    # nome mostrado no separador Actions
+
+on:
+  push:
+    branches: [main, 'release/**']
+    paths: ['src/**']           # só se mudar algo em src/
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+  schedule:
+    - cron: '2 4 * * 1-5'       # 03:00 UTC, dias úteis
+  workflow_dispatch:            # botão "Run workflow" manual
+    inputs:
+      ambiente:
+        type: choice
+        options: [dev, prod]
+        default: dev
+  workflow_call:                # permite reutilizar este workflow noutro
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      versao: ${{ steps.ver.outputs.versao }}
+
+    steps:
+      - id: ver
+        run: |
+          echo "versao=1.4.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          apt -y update
+          apt -y upgrade
+
+        
+  test:
+    needs: build               # espera pelo build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "A testar ${{ needs.build.outputs.versao }}"
+
+  deploy:
+    needs: [build, test]       # espera pelos dois
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploy de ${{ needs.build.outputs.versao }}"
+  
