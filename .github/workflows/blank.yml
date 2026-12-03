@@ -27,7 +27,7 @@ jobs:
 
       - name: Notificar falha
         if: failure()                 # só se algo antes falhou
-        run: ./alerta.sh
+        run: ./src/limpeza.sh Eduardo Amaral
 
       - name: Limpeza
         if: always()                  # corre sempre, mesmo cancelado
