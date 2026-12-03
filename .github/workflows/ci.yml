@@ -39,5 +39,35 @@ jobs:
     needs: [build, test]       # espera pelos dois
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Deploy de ${{ needs.build.outputs.versao }}"
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:                         # parâmetros da action
+        fetch-depth: 0
+  
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+  
+    - name: Instalar e testar
+      working-directory: ./app
+      shell: bash
+      run: |
+        npm ci
+        npm test
+        mkdir /app
+        
+  
+    - name: Gerar tag
+      id: tag                       # permite ler outputs depois
+      run: echo "valor=v$(date +%Y%m%d)" >> "$GITHUB_OUTPUT"
+  
+    - name: Usar output
+      run: echo "Tag = ${{ steps.tag.outputs.valor }}"
+  
+    - name: Pode falhar
+      continue-on-error: true       # o job não falha se este step falhar
+      run: ./script-opcional.sh
+    
   
